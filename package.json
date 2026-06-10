@@ -1,0 +1,15 @@
+{
+  "type": "module",
+  "scripts": {
+    "dev": "npx vite",
+    "build": "npx vite build"
+  },
+  "dependencies": {
+    "lenis": "^1.3.23",
+    "three": "^0.181.0"
+  },
+  "devDependencies": {
+    "@types/three": "^0.181.0",
+    "vite": "^5.4.0"
+  }
+}

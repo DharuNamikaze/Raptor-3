@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SpaceX Raptor 3 — Engine Assembly</title>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: #080810;
+      font-family: 'Segoe UI', monospace;
+      overflow-x: hidden;
+    }
+
+    /* ── Fixed canvas — Three.js renders here, stays put while you scroll ── */
+    #canvas-wrap {
+      position: fixed;
+      inset: 0;           /* shorthand for top/right/bottom/left: 0 */
+      z-index: 0;
+    }
+
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    /*
+      ── Scroll space ──
+      This invisible div IS the scroll. Making it tall gives us
+      scroll distance to map into our explode animation.
+      500vh = 5x screen height. User scrolls through all of it
+      while the canvas stays fixed and reacts.
+    */
+    #scroll-space {
+      height: 500vh;
+      position: relative;
+      z-index: 1;
+      pointer-events: none; /* let mouse events through to canvas */
+    }
+
+    /* ── HUD top-left ── */
+    #hud {
+      position: fixed;
+      top: 36px;
+      left: 44px;
+      z-index: 10;
+      pointer-events: none;
+    }
+
+    #hud h1 {
+      font-size: 11px;
+      letter-spacing: 5px;
+      color: #00d9ff;
+      font-weight: 400;
+      text-transform: uppercase;
+    }
+
+    #hud .sub {
+      font-size: 9px;
+      letter-spacing: 3px;
+      color: #2a3040;
+      margin-top: 5px;
+      text-transform: uppercase;
+    }
+
+    /* ── Stage label bottom-left ── */
+    #stage {
+      position: fixed;
+      bottom: 48px;
+      left: 44px;
+      z-index: 10;
+      pointer-events: none;
+    }
+
+    #stage-text {
+      font-size: 10px;
+      letter-spacing: 4px;
+      color: #334466;
+      text-transform: uppercase;
+      transition: color 0.4s ease;
+    }
+
+    /* ── Thin progress line at bottom ── */
+    #progress-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 1px;
+      background: #111;
+      z-index: 10;
+    }
+
+    #progress-fill {
+      height: 100%;
+      width: 0%;
+      background: #00d9ff44;
+    }
+
+    /* ── Scroll hint — fades away once you scroll ── */
+    #hint {
+      position: fixed;
+      bottom: 56px;
+      width: 100%;
+      text-align: center;
+      font-size: 9px;
+      letter-spacing: 4px;
+      color: #222a38;
+      text-transform: uppercase;
+      z-index: 10;
+      pointer-events: none;
+      transition: opacity 0.6s ease;
+    }
+
+    #hint.gone { opacity: 0; }
+  </style>
+</head>
+<body>
+
+  <div id="canvas-wrap">
+    <canvas id="c"></canvas>
+  </div>
+
+  <!-- The thing you actually scroll -->
+  <div id="scroll-space"></div>
+
+  <!-- UI -->
+  <div id="hud">
+    <h1>Raptor 3</h1>
+    <div class="sub">Full-flow staged combustion</div>
+  </div>
+
+  <div id="stage">
+    <div id="stage-text">Assembled</div>
+  </div>
+
+  <div id="progress-bar">
+    <div id="progress-fill"></div>
+  </div>
+
+  <div id="hint">↓ &nbsp; scroll to disassemble</div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
